@@ -10,6 +10,7 @@ import { e1rm, workoutStats } from '../lib/stats'
 import { cx, fmtDuration, fmtNumber, pad, uid, WEEK_LABELS } from '../lib/utils'
 import { Button, Card, IconButton, PageHeader, Sheet, confirm, toast } from '../components/ui'
 import { ExerciseThumb } from '../components/ExerciseMedia'
+import { WorkoutShareButton } from '../components/WorkoutShare'
 import { fmtSet } from './ExerciseDetail'
 import { FEELINGS } from './Summary'
 
@@ -76,9 +77,12 @@ export default function WorkoutDetail() {
         title={w.name}
         back
         actions={
-          <IconButton label="更多" onClick={() => setMenu(true)}>
-            <Ellipsis className="size-5" />
-          </IconButton>
+          <>
+            <WorkoutShareButton workout={w} byId={byId} unit={unit} compact />
+            <IconButton label="更多" onClick={() => setMenu(true)}>
+              <Ellipsis className="size-5" />
+            </IconButton>
+          </>
         }
       />
       <div className="px-4">

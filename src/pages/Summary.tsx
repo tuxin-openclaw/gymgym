@@ -9,6 +9,7 @@ import { detectPRs, muscleLoad, workoutStats } from '../lib/stats'
 import { cx, fmtDuration, fmtNumber, uid } from '../lib/utils'
 import { Button, Card, toast } from '../components/ui'
 import { BodyMap } from '../components/BodyMap'
+import { WorkoutShareButton } from '../components/WorkoutShare'
 import { fmtSec } from './PlanEdit'
 import type { Workout } from '../lib/types'
 
@@ -118,6 +119,7 @@ export default function Summary() {
       </div>
 
       <div className="space-y-3 px-4 pt-3">
+        <WorkoutShareButton workout={w} byId={byId} unit={unit} />
         {prs.length > 0 && (
           <Card className="animate-rise">
             <div className="flex items-center gap-2 font-bold">

@@ -84,6 +84,7 @@ export interface Workout {
   endedAt?: number
   note?: string
   feeling?: number // 1-5
+  yearlyWorkoutNumber?: number // 此次手动校正后的年度训练次数
   exercises: WorkoutExercise[]
 }
 
